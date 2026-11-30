@@ -426,12 +426,12 @@ const IMG = {96:COUPLEIMG,97:PLUSIMG,98:BOXIMG,99:DARKIMG,100:COUPLEIMG,101:PLUS
 const R = (s) => s.split(',').map(Number);
 const rng = (a, b) => { const o = []; for (let i = a; i <= b; i++) o.push(i); return o; };
 const CATS = {
-  women: { label: 'נשים', ids: rng(0, 95).filter((i) => [2, 3, 6, 9].indexOf(i) < 0).concat(rng(176, 189)), img: '998d9c0f19d692d0157d274f2c52cc68' },
-  men: { label: 'גברים', ids: [6].concat(rng(130, 167)).concat([3, 9]), img: 'e9191b06bca3117a78be11d0bda7be73' },
-  couples: { label: 'זוגות', ids: rng(168, 175).concat(rng(190, 193)).concat([2]), img: 'fb2c3f320c702a44b4cae5ea0a29d2e4' },
-  anal: { label: 'אנאלי', ids: rng(106, 129).concat(rng(134, 139)), img: '9624446d511ccecebe18a1f08f27f1b7' },
-  bdsm: { label: 'BDSM', ids: rng(102, 105), img: '26bb84448a44984d82d5d66814822815' },
-  gifts: { label: 'מארזים', ids: rng(96, 101), img: BOXIMG }
+  women: { label: 'HER', ids: rng(0, 95).filter((i) => [2, 3, 6, 9].indexOf(i) < 0).concat(rng(176, 189)), img: '998d9c0f19d692d0157d274f2c52cc68' },
+  men: { label: 'HIM', ids: [6].concat(rng(130, 167)).concat([3, 9]), img: 'e9191b06bca3117a78be11d0bda7be73' },
+  couples: { label: 'PLUS ONE', ids: rng(168, 175).concat(rng(190, 193)).concat([2]), img: 'fb2c3f320c702a44b4cae5ea0a29d2e4' },
+  anal: { label: 'BACKSTAGE', ids: rng(106, 129).concat(rng(134, 139)), img: '9624446d511ccecebe18a1f08f27f1b7' },
+  bdsm: { label: 'AFTER DARK', ids: rng(102, 105), img: '26bb84448a44984d82d5d66814822815' },
+  gifts: { label: 'THE GOODIE BOX', ids: rng(96, 101), img: BOXIMG }
 };
 const SUBS = {
   women: [['ויברטורים', [1, 4, 8].concat(rng(16, 66))], ['גירוי חיצוני', rng(16, 30)], ['ויברטור כפול', [1].concat(rng(31, 45))], ["ג'י ספוט", [4].concat(rng(46, 52))], ['ויברטור בשלט רחוק', [8].concat(rng(53, 66))], ['יונקים', [0, 5].concat(rng(10, 15))], ['דילדו', rng(80, 95).concat(rng(176, 189))], ['טבעי', rng(176, 186), 1], ['רוטט', rng(80, 86).concat(rng(93, 95), rng(187, 189)), 1], ['פנטזיה', rng(87, 92), 1], ['רוקט פוקט', rng(67, 74)], ['כדורי קגל', [7].concat(rng(76, 79))]],
@@ -453,7 +453,8 @@ const PRODUCTS = RAW.split(';').map((row, i) => {
   return { i, name, price: Number(price), model, cat, img: IMG[i] ? '' + IMG[i] + '.jpg' : '', ink: INKS[i % 4], bg: IMG[i] ? '#E6DED7' : BGS[i % 3], rot: (i * 47) % 360, tags: TAGS.filter((t) => name.indexOf(t[0]) >= 0).map((t) => t[1]) };
 });
 PRODUCTS.forEach((p) => {
-  const parts = [p.name, CATS[p.cat].label];
+  const HEB = { women: 'נשים', men: 'גברים', couples: 'זוגות', anal: 'אנאלי', bdsm: 'BDSM', gifts: 'מארזים' };
+  const parts = [p.name, CATS[p.cat].label, HEB[p.cat]];
   ORDER.forEach((k) => { if (CATS[k].ids.indexOf(p.i) >= 0) parts.push(CATS[k].label); SUBS[k].forEach((x) => { if (x[1].indexOf(p.i) >= 0) parts.push(x[0]); }); });
   p.keys = parts.join(' ').toLowerCase().replace(/[׳']/g, '');
 });
