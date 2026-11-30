@@ -43,7 +43,7 @@
       var pr = Number(w.actualPriceRange && w.actualPriceRange.minValue && w.actualPriceRange.minValue.amount);
       if (pr > 0) p.price = pr;
       var im = img(w.media && w.media.main && w.media.main.image, 640);
-      if (im) { p.img = im; p.bg = '#E6DED7'; }
+      if (im && !p.img) { p.img = im; p.bg = '#E6DED7'; }
     });
   }
   window.loadWix = function (P) {
