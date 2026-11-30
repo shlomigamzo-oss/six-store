@@ -44,16 +44,18 @@
       if (pr > 0) p.price = pr;
       var im = img(w.media && w.media.main && w.media.main.image, 640);
       if (im && !p.img) { p.img = im; p.bg = '#E6DED7'; }
+      var ops = w.options || []; var op = null; for (var q = 0; q < ops.length; q++) if (ops[q].name === 'צבע') op = ops[q]; if (!op) op = ops[0];
+      if (op && op.choicesSettings && op.choicesSettings.choices) p.colors = op.choicesSettings.choices.filter(function (c) { return c.visible !== false; }).map(function (c) { return { n: c.name, c: c.colorCode || '#CFC6BE' }; });
     });
   }
   window.loadWix = function (P) {
     if (!(window.SIX_CONFIG || {}).wixClientId) return Promise.resolve();
     var cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem('six_wix') || 'null'); } catch (e) {}
+    try { cached = JSON.parse(sessionStorage.getItem('six_wix2') || 'null'); } catch (e) {}
     if (cached && Date.now() - cached.t < 600000) { apply(P, cached.d); return Promise.resolve(); }
     var work = auth().then(fetchAll).then(function (list) {
-      var slim = list.map(function (w) { return { id: w.id, name: w.name, actualPriceRange: w.actualPriceRange, media: { main: { image: w.media && w.media.main && w.media.main.image } } }; });
-      try { sessionStorage.setItem('six_wix', JSON.stringify({ t: Date.now(), d: slim })); } catch (e) {}
+      var slim = list.map(function (w) { return { id: w.id, name: w.name, actualPriceRange: w.actualPriceRange, media: { main: { image: w.media && w.media.main && w.media.main.image } }, options: (w.options || []).map(function (o) { return { name: o.name, choicesSettings: { choices: ((o.choicesSettings && o.choicesSettings.choices) || []).map(function (c) { return { name: c.name, colorCode: c.colorCode, visible: c.visible }; }) } }; }) }; });
+      try { sessionStorage.setItem('six_wix2', JSON.stringify({ t: Date.now(), d: slim })); } catch (e) {}
       apply(P, slim);
     });
     var timeout = new Promise(function (res) { setTimeout(res, 5000); });
