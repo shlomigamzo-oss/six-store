@@ -81,6 +81,10 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 </div>
 </header>
 
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 20px 0; direction: rtl"><button type="button" onClick="{{goBack}}" style="background: transparent; border: 1px solid #CFC6BE; border-radius: 999px; padding: 8px 18px; font-family: inherit; font-size: 14px; color: #302820; cursor: pointer">→ חזרה</button></div>
+</sc-if>
+
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 <section class="hero" style="display: flex; flex-wrap: wrap-reverse; background: linear-gradient(135deg, #6A3842 0%, #4A2530 100%); color: #F4F1EC; min-height: 600px">
 <div class="herotx" style="flex: 1 1 440px; display: flex; flex-direction: column; justify-content: center; padding: 56px 6vw; position: relative">
@@ -422,9 +426,13 @@ PRODUCTS.forEach((p) => {
 // products taken off the storefront (out of stock): 151 = Coca-Cola can
 [151].forEach((i) => { PRODUCTS[i].hidden = true; PRODUCTS[i].keys = ''; Object.keys(CATS).forEach((k) => { CATS[k].ids = CATS[k].ids.filter((x) => x !== i); }); Object.keys(SUBS).forEach((k) => SUBS[k].forEach((s) => { s[1] = s[1].filter((x) => x !== i); })); });
 window.SixComponent = class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { view: 'home', cat: null, sub: null, pid: 0, qty: 1, cart: {}, menuOpen: false, cartOpen: false, openTop: null, dd: null, bi: 0, q: '', sort: 'rec', limit: 24, toast: false, favs: {}, ageOk: (() => { try { return window.localStorage.getItem('six18') === '1'; } catch (e) { return false; } })(), ageDenied: false, paying: false }; try { this.bt = setInterval(() => this.setState({ bi: (this.state.bi + 1) % 3 }), 4500); } catch (e) {} }
+  constructor(p) { super(p); this.state = { view: 'home', cat: null, sub: null, pid: 0, qty: 1, cart: {}, menuOpen: false, cartOpen: false, openTop: null, dd: null, bi: 0, q: '', sort: 'rec', limit: 24, toast: false, favs: {}, ageOk: (() => { try { return window.localStorage.getItem('six18') === '1'; } catch (e) { return false; } })(), ageDenied: false, paying: false }; try { this.stack = []; window.addEventListener('popstate', (e) => { if (this.stack.length && !(e.state && e.state.six > this.stack.length)) this.restore(); }); } catch (e) {} try { this.bt = setInterval(() => this.setState({ bi: (this.state.bi + 1) % 3 }), 4500); } catch (e) {} }
   pay() { const s = this.state; if (s.paying) return; const items = Object.keys(s.cart).map((i) => ({ id: PRODUCTS[i].wixId, q: s.cart[i] })).filter((x) => x.id); if (!items.length || !window.wixCheckout) { try { window.alert('התשלום יהיה זמין בקרוב'); } catch (e) {} return; } this.setState({ paying: true }); window.wixCheckout(items).then((u) => { window.location.href = u; }).catch(() => { this.setState({ paying: false }); try { window.alert('לא הצלחנו להעביר לתשלום, נסו שוב בעוד רגע'); } catch (e) {} }); }
-  nav(s) { this.setState(Object.assign({ menuOpen: false, cartOpen: false, dd: null, limit: 24 }, s)); try { window.scrollTo(0, 0); } catch (e) {} }
+  snap() { const t = this.state; return { view: t.view, cat: t.cat, sub: t.sub, pid: t.pid, q: t.q, sort: t.sort }; }
+  push() { this.stack = this.stack || []; this.stack.push(this.snap()); try { window.history.pushState({ six: this.stack.length }, ''); } catch (e) {} }
+  restore() { const p = (this.stack || []).pop(); this.setState(Object.assign({ menuOpen: false, cartOpen: false, dd: null, limit: 24, qty: 1 }, p || { view: 'home', cat: null, sub: null, q: '' })); try { window.scrollTo(0, 0); } catch (e) {} }
+  goBack() { if (this.stack && this.stack.length) { try { window.history.back(); } catch (e) { this.restore(); } } else this.nav({ view: 'home', q: '', cat: null }); }
+  nav(s) { const t = this.state; const nx = Object.assign({}, this.snap(), s); if (nx.view !== t.view || nx.cat !== t.cat || nx.sub !== t.sub || nx.pid !== t.pid || nx.q !== t.q) this.push(); this.setState(Object.assign({ menuOpen: false, cartOpen: false, dd: null, limit: 24 }, s)); try { window.scrollTo(0, 0); } catch (e) {} }
   add(i, n) { const c = Object.assign({}, this.state.cart); c[i] = (c[i] || 0) + (n || 1); this.setState({ cart: c, toast: true }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: false }), 1400); }
   setQty(i, d) { const c = Object.assign({}, this.state.cart); c[i] = (c[i] || 0) + d; if (c[i] <= 0) delete c[i]; this.setState({ cart: c }); }
   card(p) { const f = !!this.state.favs[p.i]; return Object.assign({}, p, { ribbon: p.i < 8, heartFill: f ? '#6A3842' : 'none', fav: () => { const v = Object.assign({}, this.state.favs); if (v[p.i]) delete v[p.i]; else v[p.i] = 1; this.setState({ favs: v }); }, hasImg: !!p.img, noImg: !p.img, open: () => this.nav({ view: 'product', pid: p.i, qty: 1 }), add: () => this.add(p.i) }); }
@@ -467,7 +475,7 @@ window.SixComponent = class Component extends DCLogic {
       ring: this.props.stickerRing ?? 'OWN YOUR PLEASURE ✦ SALE ✦ OWN IT ✦ ', center: this.props.stickerCenter ?? '25%', centerSub: this.props.stickerCenterSub ?? 'BLACK FRIDAY',
       tone, tops, dnav, mnav, bn, bdots, tree, quick, tiles, q: s.q,
       boxImg: BOXIMG, heroGifts: s.view === 'list' && s.cat === 'gifts' && !s.sub && !s.q, plainHead: !(s.view === 'list' && s.cat === 'gifts' && !s.sub && !s.q), goProducts: () => { try { const el = document.getElementById('plist'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} },
-      isHome: s.view === 'home', isList: s.view === 'list', isProduct: s.view === 'product', isAbout: s.view === 'about',
+      showBack: s.view !== 'home', goBack: () => this.goBack(), isHome: s.view === 'home', isList: s.view === 'list', isProduct: s.view === 'product', isAbout: s.view === 'about',
       best: PRODUCTS.slice(0, 30).map((p) => this.card(p)),
       shown: list.slice(0, s.limit).map((p) => this.card(p)), more: list.length > s.limit, loadMore: () => this.setState({ limit: s.limit + 24 }),
       count: list.length, empty: list.length === 0, listTitle: title, crumb, chips, sort: s.sort, onSort: (e) => this.setState({ sort: e.target.value }),
@@ -476,7 +484,7 @@ window.SixComponent = class Component extends DCLogic {
       shipMsg: free ? 'המשלוח עלייך — חינם ✓' : 'עוד ' + (250 - sub) + ' ₪ למשלוח חינם', shipPct: Math.min(100, Math.round(sub / 2.5)),
       menuOpen: s.menuOpen, cartOpen: s.cartOpen, toast: s.toast,
       openMenu: () => this.setState({ menuOpen: true, cartOpen: false }), openCart: () => this.setState({ cartOpen: true, menuOpen: false }), closeAll: () => this.setState({ menuOpen: false, cartOpen: false }),
-      onSearch: (e) => { const v = e.target.value; this.setState({ q: v, view: v ? 'list' : s.view === 'list' && !s.cat ? 'home' : s.view, cat: v ? null : s.cat, sub: null, limit: 24 }); },
+      onSearch: (e) => { const v = e.target.value; if (v && s.view !== 'list') this.push(); this.setState({ q: v, view: v ? 'list' : s.view === 'list' && !s.cat ? 'home' : s.view, cat: v ? null : s.cat, sub: null, limit: 24 }); },
       goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav({ view: 'home', q: '', cat: null }); },
       checkout: () => this.pay(), payLabel: s.paying ? 'מעביר לתשלום…' : 'מעבר לתשלום',
       goAll: () => this.nav({ view: 'list', cat: null, sub: null, q: '' }),
