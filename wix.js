@@ -71,3 +71,45 @@
     }).then(function (r) { return r.redirectSession.fullUrl; });
   };
 })();
+
+/* Main image: show the black version of multi-colour products (site palette) */
+(function () {
+  var BLACK = [4, 33, 39, 50, 56, 92, 111, 120, 144, 173, 180, 181];
+  function recolor(url) {
+    return new Promise(function (res) {
+      var im = new Image(); im.crossOrigin = 'anonymous';
+      im.onerror = function () { res(null); };
+      im.onload = function () {
+        try {
+          var W = 560, H = Math.round(im.naturalHeight * W / im.naturalWidth) || W;
+          var c = document.createElement('canvas'); c.width = W; c.height = H;
+          var x = c.getContext('2d'); x.drawImage(im, 0, 0, W, H);
+          var id = x.getImageData(0, 0, W, H), d = id.data;
+          function ss(a, b, t) { t = (t - a) / (b - a); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+          for (var i = 0; i < d.length; i += 4) {
+            var r = d[i], g = d[i + 1], b = d[i + 2];
+            var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+            var s = mx ? (mx - mn) / mx : 0;
+            var w = ss(0.2, 0.42, s) * ss(0.12, 0.3, mx / 255);
+            if (w <= 0) continue;
+            var o = 16 + (0.3 * r + 0.59 * g + 0.11 * b) * 0.34;
+            d[i] = r * (1 - w) + o * w; d[i + 1] = g * (1 - w) + o * w; d[i + 2] = b * (1 - w) + o * w;
+          }
+          x.putImageData(id, 0, 0);
+          res(c.toDataURL('image/jpeg', 0.82));
+        } catch (e) { res(null); }
+      };
+      im.src = url;
+    });
+  }
+  var orig = window.loadWix;
+  window.loadWix = function (P) {
+    return orig(P).then(function () {
+      var jobs = BLACK.map(function (i) {
+        var p = P[i]; if (!p || !p.img || p.img.indexOf('static.wixstatic.com') < 0) return null;
+        return recolor(p.img).then(function (u) { if (u) p.img = u; });
+      }).filter(Boolean);
+      return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 4000); })]);
+    }).catch(function () {});
+  };
+})();
