@@ -1,0 +1,73 @@
+/* Wix Headless (Stores Catalog V3 + eCommerce) loader for the SIX storefront.
+   Design stays as-is; this only swaps in live price/image/id from Wix and handles checkout. */
+(function () {
+  var APP = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
+  var API = 'https://www.wixapis.com';
+  var tok = null;
+  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function post(path, body) {
+    return fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json', authorization: tok }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || r.status); return j; }); });
+  }
+  function auth() {
+    if (tok) return Promise.resolve(tok);
+    var id = (window.SIX_CONFIG || {}).wixClientId;
+    return fetch(API + '/oauth2/token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ clientId: id, grantType: 'anonymous' }) })
+      .then(function (r) { return r.json(); }).then(function (j) { tok = j.access_token; return tok; });
+  }
+  function img(u, w) {
+    if (!u) return '';
+    var url = u.url || u;
+    if (typeof url !== 'string') return '';
+    if (url.indexOf('static.wixstatic.com/media/') < 0) return url;
+    return url + '/v1/fill/w_' + w + ',h_' + w + ',al_c,q_85,enc_auto/p.jpg';
+  }
+  function fetchAll() {
+    var all = [];
+    function page(cursor) {
+      return post('/stores/v3/products/query', { query: { cursorPaging: cursor ? { limit: 100, cursor: cursor } : { limit: 100 } } }).then(function (j) {
+        all = all.concat(j.products || []);
+        var next = j.pagingMetadata && j.pagingMetadata.cursors && j.pagingMetadata.cursors.next;
+        return next ? page(next) : all;
+      });
+    }
+    return page(null);
+  }
+  function apply(P, list) {
+    var m = {};
+    list.forEach(function (w) { m[norm(w.name)] = w; });
+    P.forEach(function (p) {
+      var w = m[norm(p.name)];
+      if (!w) return;
+      p.wixId = w.id;
+      var pr = Number(w.actualPriceRange && w.actualPriceRange.minValue && w.actualPriceRange.minValue.amount);
+      if (pr > 0) p.price = pr;
+      var im = img(w.media && w.media.main && w.media.main.image, 640);
+      if (im) { p.img = im; p.bg = '#E6DED7'; }
+    });
+  }
+  window.loadWix = function (P) {
+    if (!(window.SIX_CONFIG || {}).wixClientId) return Promise.resolve();
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('six_wix') || 'null'); } catch (e) {}
+    if (cached && Date.now() - cached.t < 600000) { apply(P, cached.d); return Promise.resolve(); }
+    var work = auth().then(fetchAll).then(function (list) {
+      var slim = list.map(function (w) { return { id: w.id, name: w.name, actualPriceRange: w.actualPriceRange, media: { main: { image: w.media && w.media.main && w.media.main.image } } }; });
+      try { sessionStorage.setItem('six_wix', JSON.stringify({ t: Date.now(), d: slim })); } catch (e) {}
+      apply(P, slim);
+    });
+    var timeout = new Promise(function (res) { setTimeout(res, 5000); });
+    return Promise.race([work, timeout]).catch(function () {});
+  };
+  window.wixCheckout = function (items) {
+    return auth().then(function () {
+      return post('/ecom/v1/checkouts', {
+        channelType: 'WEB', checkoutInfo: {},
+        lineItems: items.map(function (x) { return { catalogReference: { appId: APP, catalogItemId: x.id }, quantity: x.q }; })
+      });
+    }).then(function (c) {
+      var here = location.origin + '/';
+      return post('/_api/redirects-api/v1/redirect-session', { ecomCheckout: { checkoutId: c.checkout.id }, callbacks: { postFlowUrl: here, thankYouPageUrl: here } });
+    }).then(function (r) { return r.redirectSession.fullUrl; });
+  };
+})();
