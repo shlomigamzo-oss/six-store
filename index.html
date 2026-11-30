@@ -156,6 +156,17 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 </div>
 </section>
 
+<section class="split" style="display: flex; flex-wrap: wrap; background: linear-gradient(135deg, #2A2E27 0%, #3B4034 100%); color: #F4F1EC; min-height: 480px">
+<div class="splittx rv" style="flex: 1 1 440px; display: flex; flex-direction: column; justify-content: center; padding: 64px 7vw">
+<div style="font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .4em; color: #C9CEBA; direction: ltr; text-align: right">HIM</div>
+<h2 class="h2" style="font-family: Montserrat, sans-serif; font-weight: 200; font-size: 46px; line-height: 1.15; letter-spacing: .12em; margin: 12px 0 26px; direction: ltr; text-align: right">UPGRADE<br><span style="font-weight: 500; color: #C9CEBA">YOUR GAME</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; max-width: 460px">
+<sc-for list="{{himSubs}}" as="h" hint-placeholder-count="5"><button type="button" onClick="{{h.go}}" style="background: transparent; color: #F4F1EC; border: 1px solid rgba(201,206,186,.55); border-radius: 999px; padding: 0 20px; min-height: 42px; font-size: 14px">{{h.label}}</button></sc-for>
+</div>
+<button type="button" onClick="{{goHim}}" style="align-self: flex-start; background: #DDE0D2; color: #2A2E27; border: none; padding: 0 28px; min-height: 48px; font-size: 14px">SHOP HIM ←</button>
+</div>
+<div class="splitimg" style="flex: 1 1 520px; min-height: 400px; position: relative; overflow: hidden"><img src="e9191b06bca3117a78be11d0bda7be73.jpg" alt="טבעת רטט חכמה לגבר עם אפליקציה" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{tone}}"></div>
+</section>
 <section class="split" style="display: flex; flex-wrap: wrap-reverse; background: #302820; color: #F4F1EC; min-height: 460px">
 <div class="splitimg" style="flex: 1 1 520px; min-height: 400px; position: relative; overflow: hidden"><img src="26bb84448a44984d82d5d66814822815.jpg" alt="כלוב צניעות STORM" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{tone}}"></div>
 <div class="splittx rv" style="flex: 1 1 440px; display: flex; flex-direction: column; justify-content: center; padding: 64px 7vw">
@@ -515,7 +526,7 @@ window.SixComponent = class Component extends DCLogic {
       goAll: () => this.nav({ view: 'list', cat: null, sub: null, q: '' }),
       goBest: () => { try { const el = document.getElementById('best'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} },
       moods: [['משהו רק בשבילי', 'women'], ['ערב לשניים', 'couples'], ['בא לי להעז', 'bdsm'], ['משהו בשבילו', 'men'], ['מתנה שמדליקה', 'gifts']].map((m) => ({ label: m[0], go: goCat(m[1]) })),
-      goAbout: () => this.nav({ view: 'about', q: '' }), goCouples: goCat('couples'), goBdsm: goCat('bdsm')
+      goAbout: () => this.nav({ view: 'about', q: '' }), goCouples: goCat('couples'), goBdsm: goCat('bdsm'), goHim: goCat('men'), himSubs: SUBS.men.map((x) => ({ label: x[0], go: goCat('men', x[0]) }))
     };
   }
 }
