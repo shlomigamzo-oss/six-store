@@ -230,7 +230,9 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="font-size: 17px; padding: 40px 0; text-align: center">לא מצאנו התאמה. אפשר לנסות חיפוש אחר.</p></sc-if>
 <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 20px">
 <sc-if value="{{heroGifts}}" hint-placeholder-val="{{ false }}"><div class="card" style="position: relative">
-<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; aspect-ratio: 1/1; background: #E6DED7; border: 1px dashed #6A3842; border-radius: 14px; text-align: center; padding: 16px; box-sizing: border-box"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6A3842" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg><span style="font-size: 20px; font-weight: 300; color: #302820; line-height: 1.3">מארז בהרכבה אישית</span><span style="font-size: 13px; color: #6B6259">בוחרים בעצמכם מה בפנים</span></div>
+<button type="button" onClick="{{goBuilder}}" aria-label="מארז בהרכבה אישית" style="display: flex; align-items: center; justify-content: center; width: 100%; padding: 0; border: none; background: linear-gradient(135deg, #6A3842, #4A2530); aspect-ratio: 1/1; overflow: hidden; position: relative; border-radius: 14px"><svg width="58%" viewBox="0 0 24 24" fill="#E6D8D0" stroke="#F4F1EC" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg></button>
+<button type="button" onClick="{{goBuilder}}" style="display: block; width: 100%; text-align: right; background: none; border: none; padding: 12px 0 0; font-size: 14px; line-height: 1.5; font-weight: 300; color: #302820; min-height: 54px">מארז בהרכבה אישית</button>
+<div style="font-size: 13px; color: #6B6259; margin-top: 4px">בוחרים 3–15 אביזרים · 15% הנחה</div>
 </div></sc-if>
 <sc-for list="{{shown}}" as="p" hint-placeholder-count="8">
 <div class="card" style="position: relative">
@@ -288,6 +290,32 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 <div class="mob" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 35; background: #F4F1EC; border-top: 1px solid #DCD5CE; padding: 10px 14px; gap: 10px; align-items: center">
 <div style="display: flex; align-items: center; border: 1px solid #CFC6BE; border-radius: 10px"><button type="button" aria-label="הפחתת כמות" onClick="{{qtyDown}}" style="background: none; border: none; width: 40px; height: 48px; font-size: 18px">−</button><span style="min-width: 22px; text-align: center; font-family: Montserrat, sans-serif">{{qty}}</span><button type="button" aria-label="הוספת כמות" onClick="{{qtyUp}}" style="background: none; border: none; width: 40px; height: 48px; font-size: 18px">+</button></div>
 <button type="button" onClick="{{addCur}}" style="flex: 1; background: linear-gradient(135deg, #6A3842, #4A2530); color: #F4F1EC; border: none; min-height: 50px; font-size: 16px">הוספה לסל · {{cur.price}} ₪</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isBuilder}}" hint-placeholder-val="{{ false }}">
+<section style="background: #E6DED7"><div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 36px 32px 26px"><div style="font-size: 13px; color: #6B6259"><a href="#" onClick="{{goHome}}">דף הבית</a> &#160;›&#160; מארז בהרכבה אישית</div><h1 class="h2" style="font-weight: 300; font-size: 40px; margin: 10px 0 8px">מארז בהרכבה אישית</h1><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5C554D">בחרו בין 3 ל-15 אביזרים, סמנו ב״וי״ ולחצו ״סיים הרכבה״. על המארז כולו מקבלים 15% הנחה.</p></div></section>
+<section class="pad" style="max-width: 1360px; margin: 0 auto; padding: 20px 32px 150px">
+<div class="rail" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px">
+<sc-for list="{{bchips}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.go}}" style="flex: none; font-size: 14px; padding: 0 18px; min-height: 42px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; white-space: nowrap">{{c.label}}</button></sc-for>
+</div>
+<div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 20px">
+<sc-for list="{{bshown}}" as="b" hint-placeholder-count="8">
+<div class="card" style="position: relative">
+<button type="button" onClick="{{b.toggle}}" aria-label="{{b.name}}" style="display: block; width: 100%; padding: 0; border: none; background: {{b.bg}}; aspect-ratio: 1/1; overflow: hidden; position: relative; border-radius: 14px; outline: {{b.ring}}; outline-offset: -3px">
+<sc-if value="{{b.hasImg}}" hint-placeholder-val="{{ false }}"><img class="pimg" src="{{b.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+<span style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: {{b.badge}}; border: 2px solid #6A3842; color: #F4F1EC; display: flex; align-items: center; justify-content: center; font-size: 17px">{{b.mark}}</span>
+</button>
+<div style="font-size: 14px; line-height: 1.5; font-weight: 300; color: #302820; padding-top: 12px; min-height: 54px">{{b.name}}</div>
+<div style="font-family: Montserrat, sans-serif; font-size: 16px; margin-top: 4px">{{b.price}} ₪</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{bmore}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; margin-top: 40px"><button type="button" onClick="{{loadMore}}" style="background: transparent; border: 1px solid #302820; padding: 0 34px; min-height: 48px; font-size: 14px">טעינת מוצרים נוספים</button></div></sc-if>
+</section>
+<div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #302820; color: #F4F1EC; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; direction: rtl">
+<div style="font-size: 14px; line-height: 1.5"><div>{{bInfo}}</div><sc-if value="{{bHasSel}}" hint-placeholder-val="{{ false }}"><div style="font-family: Montserrat, sans-serif; font-size: 15px"><span style="text-decoration: line-through; opacity: .6">{{bSub}} ₪</span> &#160;<strong style="font-weight: 500">{{bTotal}} ₪</strong> &#160;<span style="font-family: Heebo, sans-serif; font-size: 12px; color: #E6D8D0">(15% הנחה)</span></div></sc-if></div>
+<button type="button" onClick="{{bFinish}}" style="background: #F4F1EC; color: #302820; border: none; min-height: 48px; padding: 0 30px; font-size: 16px; border-radius: 10px; opacity: {{bOpacity}}">סיים הרכבה</button>
 </div>
 </sc-if>
 
@@ -355,6 +383,8 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 </div>
 <div style="padding: 16px 18px 22px; border-top: 1px solid #DCD5CE; font-size: 15px">
 <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>סכום ביניים</span><span style="font-family: Montserrat, sans-serif">{{sub}} ₪</span></div>
+<sc-if value="{{hasDisc}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; margin-bottom: 6px; color: #6A3842"><span>הנחת מארז בהרכבה אישית (15%)</span><span style="font-family: Montserrat, sans-serif">-{{disc}} ₪</span></div></sc-if>
+<sc-if value="{{bundleWarn}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #6A3842; margin-bottom: 8px">הנחת המארז תקפה כשיש בסל בין 3 ל-15 פריטים.</div></sc-if>
 <div style="display: flex; justify-content: space-between; margin-bottom: 12px"><span>משלוח</span><span>{{shipTxt}}</span></div>
 <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 400; margin-bottom: 14px"><span>סה״כ</span><span style="font-family: Montserrat, sans-serif">{{grand}} ₪</span></div>
 <button type="button" onClick="{{checkout}}" style="width: 100%; background: #302820; color: #F4F1EC; border: none; min-height: 52px; font-size: 16px">{{payLabel}}</button>
@@ -429,15 +459,18 @@ PRODUCTS.forEach((p) => {
 // products taken off the storefront (out of stock): 151 = Coca-Cola can
 [151].forEach((i) => { PRODUCTS[i].hidden = true; PRODUCTS[i].keys = ''; Object.keys(CATS).forEach((k) => { CATS[k].ids = CATS[k].ids.filter((x) => x !== i); }); Object.keys(SUBS).forEach((k) => SUBS[k].forEach((s) => { s[1] = s[1].filter((x) => x !== i); })); });
 window.SixComponent = class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { view: 'home', cat: null, sub: null, pid: 0, qty: 1, cart: {}, menuOpen: false, cartOpen: false, openTop: null, dd: null, bi: 0, q: '', sort: 'rec', limit: 24, toast: false, favs: {}, ageOk: (() => { try { return window.localStorage.getItem('six18') === '1'; } catch (e) { return false; } })(), ageDenied: false, paying: false }; try { this.stack = []; window.addEventListener('popstate', (e) => { if (this.stack.length && !(e.state && e.state.six > this.stack.length)) this.restore(); }); } catch (e) {} try { this.bt = setInterval(() => this.setState({ bi: (this.state.bi + 1) % 3 }), 4500); } catch (e) {} }
-  pay() { const s = this.state; if (s.paying) return; const items = Object.keys(s.cart).map((i) => ({ id: PRODUCTS[i].wixId, q: s.cart[i] })).filter((x) => x.id); if (!items.length || !window.wixCheckout) { try { window.alert('התשלום יהיה זמין בקרוב'); } catch (e) {} return; } this.setState({ paying: true }); window.wixCheckout(items).then((u) => { window.location.href = u; }).catch(() => { this.setState({ paying: false }); try { window.alert('לא הצלחנו להעביר לתשלום, נסו שוב בעוד רגע'); } catch (e) {} }); }
+  constructor(p) { super(p); this.state = { view: 'home', cat: null, sub: null, pid: 0, qty: 1, cart: {}, menuOpen: false, cartOpen: false, openTop: null, dd: null, bi: 0, q: '', sort: 'rec', limit: 24, toast: false, favs: {}, ageOk: (() => { try { return window.localStorage.getItem('six18') === '1'; } catch (e) { return false; } })(), ageDenied: false, paying: false, bundleMode: false, sel: {}, bcat: null }; try { this.stack = []; window.addEventListener('popstate', (e) => { if (this.stack.length && !(e.state && e.state.six > this.stack.length)) this.restore(); }); } catch (e) {} try { this.bt = setInterval(() => this.setState({ bi: (this.state.bi + 1) % 3 }), 4500); } catch (e) {} }
+  pay() { const s = this.state; if (s.paying) return; const items = Object.keys(s.cart).map((i) => ({ id: PRODUCTS[i].wixId, q: s.cart[i] })).filter((x) => x.id); if (!items.length || !window.wixCheckout) { try { window.alert('התשלום יהיה זמין בקרוב'); } catch (e) {} return; } this.setState({ paying: true }); window.wixCheckout(items, this.discOn() ? 'SIXBOX15' : null).then((u) => { window.location.href = u; }).catch(() => { this.setState({ paying: false }); try { window.alert('לא הצלחנו להעביר לתשלום, נסו שוב בעוד רגע'); } catch (e) {} }); }
   snap() { const t = this.state; return { view: t.view, cat: t.cat, sub: t.sub, pid: t.pid, q: t.q, sort: t.sort }; }
   push() { this.stack = this.stack || []; this.stack.push(this.snap()); try { window.history.pushState({ six: this.stack.length }, ''); } catch (e) {} }
   restore() { const p = (this.stack || []).pop(); this.setState(Object.assign({ menuOpen: false, cartOpen: false, dd: null, limit: 24, qty: 1 }, p || { view: 'home', cat: null, sub: null, q: '' })); try { window.scrollTo(0, 0); } catch (e) {} }
   goBack() { if (this.stack && this.stack.length) { try { window.history.back(); } catch (e) { this.restore(); } } else this.nav({ view: 'home', q: '', cat: null }); }
   nav(s) { const t = this.state; const nx = Object.assign({}, this.snap(), s); if (nx.view !== t.view || nx.cat !== t.cat || nx.sub !== t.sub || nx.pid !== t.pid || nx.q !== t.q) this.push(); this.setState(Object.assign({ menuOpen: false, cartOpen: false, dd: null, limit: 24 }, s)); try { window.scrollTo(0, 0); } catch (e) {} }
   add(i, n) { const c = Object.assign({}, this.state.cart); c[i] = (c[i] || 0) + (n || 1); this.setState({ cart: c, toast: true }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: false }), 1400); }
-  setQty(i, d) { const c = Object.assign({}, this.state.cart); c[i] = (c[i] || 0) + d; if (c[i] <= 0) delete c[i]; this.setState({ cart: c }); }
+  setQty(i, d) { const c = Object.assign({}, this.state.cart); c[i] = (c[i] || 0) + d; if (c[i] <= 0) delete c[i]; this.setState(Object.keys(c).length ? { cart: c } : { cart: c, bundleMode: false }); }
+  discOn() { const s = this.state; const n = Object.keys(s.cart).reduce((a, i) => a + s.cart[i], 0); return s.bundleMode && n >= 3 && n <= 15; }
+  toggleSel(i) { const v = Object.assign({}, this.state.sel); if (v[i]) delete v[i]; else if (Object.keys(v).length < 15) v[i] = 1; this.setState({ sel: v }); }
+  finish() { const s = this.state; const ids = Object.keys(s.sel); if (ids.length < 3) return; const c = Object.assign({}, s.cart); ids.forEach((i) => { c[i] = (c[i] || 0) + 1; }); this.setState({ cart: c, bundleMode: true, sel: {}, cartOpen: true, menuOpen: false }); }
   card(p) { const f = !!this.state.favs[p.i]; return Object.assign({}, p, { ribbon: p.i < 8, heartFill: f ? '#6A3842' : 'none', fav: () => { const v = Object.assign({}, this.state.favs); if (v[p.i]) delete v[p.i]; else v[p.i] = 1; this.setState({ favs: v }); }, hasImg: !!p.img, noImg: !p.img, open: () => this.nav({ view: 'product', pid: p.i, qty: 1 }), add: () => this.add(p.i) }); }
   renderVals() {
     const s = this.state;
@@ -471,19 +504,25 @@ window.SixComponent = class Component extends DCLogic {
     const related = CATS[cur.cat].ids.filter((i) => i !== cur.i).slice(0, 10).map((i) => this.card(PRODUCTS[i]));
     const keys = Object.keys(s.cart).map(Number);
     const lines = keys.map((i) => { const p = PRODUCTS[i]; const q = s.cart[i]; return { name: p.name, qty: q, total: p.price * q, img: p.img, hasImg: !!p.img, noImg: !p.img, ink: p.ink, bg: p.bg, inc: () => this.setQty(i, 1), dec: () => this.setQty(i, -1) }; });
-    const sub = lines.reduce((a, l) => a + l.total, 0); const count = keys.reduce((a, i) => a + s.cart[i], 0);
+    const sub = lines.reduce((a, l) => a + l.total, 0); const dOn = this.discOn(); const F = (n) => (n % 1 ? n.toFixed(2) : n); const disc = dOn ? F(Math.round(sub * 15) / 100) : 0; const count = keys.reduce((a, i) => a + s.cart[i], 0);
     const free = sub >= 250; const ship = sub === 0 || free ? 0 : 30;
     return {
       showGate: !s.ageOk, ageDenied: s.ageDenied, ageYes: () => { try { window.localStorage.setItem('six18', '1'); } catch (e) {} this.setState({ ageOk: true }); }, ageNo: () => this.setState({ ageDenied: true }),
       ring: this.props.stickerRing ?? 'OWN YOUR PLEASURE ✦ SALE ✦ OWN IT ✦ ', center: this.props.stickerCenter ?? '25%', centerSub: this.props.stickerCenterSub ?? 'BLACK FRIDAY',
       tone, tops, dnav, mnav, bn, bdots, tree, quick, tiles, q: s.q,
       boxImg: BOXIMG, heroGifts: s.view === 'list' && s.cat === 'gifts' && !s.sub && !s.q, plainHead: !(s.view === 'list' && s.cat === 'gifts' && !s.sub && !s.q), goProducts: () => { try { const el = document.getElementById('plist'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} },
+      isBuilder: s.view === 'builder', goBuilder: () => this.nav({ view: 'builder', q: '', limit: 24 }),
+      bchips: [[null, 'הכל']].concat(ORDER.filter((k) => k !== 'gifts').map((k) => [k, CATS[k].label])).map((c) => ({ label: c[1], go: () => this.setState({ bcat: c[0], limit: 24 }), bg: s.bcat === c[0] ? '#302820' : 'transparent', fg: s.bcat === c[0] ? '#F4F1EC' : '#302820', border: s.bcat === c[0] ? '#302820' : '#CFC6BE' })),
+      bshown: (() => { const ids = s.bcat ? CATS[s.bcat].ids : null; const L = PRODUCTS.filter((p) => !p.hidden && (!ids || ids.indexOf(p.i) >= 0)); this._bn = L.length; return L.slice(0, s.limit).map((p) => { const on = !!s.sel[p.i]; return { name: p.name, price: p.price, img: p.img, hasImg: !!p.img, bg: p.bg || '#E6DED7', ring: on ? '3px solid #6A3842' : 'none', badge: on ? '#6A3842' : 'rgba(244,241,236,.85)', mark: on ? '✓' : '', toggle: () => this.toggleSel(p.i) }; }); })(),
+      bmore: this._bn > s.limit,
+      bHasSel: Object.keys(s.sel).length > 0, bInfo: Object.keys(s.sel).length < 3 ? 'נבחרו ' + Object.keys(s.sel).length + ' – בחרו לפחות 3 אביזרים' : Object.keys(s.sel).length >= 15 ? 'נבחרו 15 – המקסימום' : 'נבחרו ' + Object.keys(s.sel).length + ' מתוך 15',
+      bSub: Object.keys(s.sel).reduce((a, i) => a + PRODUCTS[i].price, 0), bTotal: (() => { const n = Math.round(Object.keys(s.sel).reduce((a, i) => a + PRODUCTS[i].price, 0) * 85) / 100; return n % 1 ? n.toFixed(2) : n; })(), bOpacity: Object.keys(s.sel).length >= 3 ? 1 : 0.45, bFinish: () => this.finish(),
       showBack: s.view !== 'home', goBack: () => this.goBack(), isHome: s.view === 'home', isList: s.view === 'list', isProduct: s.view === 'product', isAbout: s.view === 'about',
       best: PRODUCTS.slice(0, 30).map((p) => this.card(p)),
       shown: list.slice(0, s.limit).map((p) => this.card(p)), more: list.length > s.limit, loadMore: () => this.setState({ limit: s.limit + 24 }),
       count: list.length, empty: list.length === 0, listTitle: title, crumb, chips, sort: s.sort, onSort: (e) => this.setState({ sort: e.target.value }),
       cur: curV, related, qty: s.qty, qtyUp: () => this.setState({ qty: s.qty + 1 }), qtyDown: () => this.setState({ qty: Math.max(1, s.qty - 1) }), addCur: () => this.add(cur.i, s.qty),
-      lines, cartCount: count, hasCart: count > 0, cartEmpty: count === 0, sub, grand: sub + ship, shipTxt: sub === 0 ? '—' : free ? 'חינם' : '30 ₪',
+      lines, cartCount: count, hasCart: count > 0, cartEmpty: count === 0, sub, hasDisc: dOn, disc, bundleWarn: s.bundleMode && !dOn && count > 0, grand: F(Math.round((sub - (dOn ? Math.round(sub * 15) / 100 : 0) + ship) * 100) / 100), shipTxt: sub === 0 ? '—' : free ? 'חינם' : '30 ₪',
       shipMsg: free ? 'המשלוח עלייך — חינם ✓' : 'עוד ' + (250 - sub) + ' ₪ למשלוח חינם', shipPct: Math.min(100, Math.round(sub / 2.5)),
       menuOpen: s.menuOpen, cartOpen: s.cartOpen, toast: s.toast,
       openMenu: () => this.setState({ menuOpen: true, cartOpen: false }), openCart: () => this.setState({ cartOpen: true, menuOpen: false }), closeAll: () => this.setState({ menuOpen: false, cartOpen: false }),
