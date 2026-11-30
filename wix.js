@@ -59,16 +59,35 @@
     var timeout = new Promise(function (res) { setTimeout(res, 5000); });
     return Promise.race([work, timeout]).catch(function () {});
   };
-  window.wixCheckout = function (items) {
+  var PREF = ['שחור', 'לבן', 'אדום'];
+  function getVariants(id) {
+    return fetch(API + '/stores/v3/products/' + id + '?fields=VARIANT_OPTION_CHOICE_NAMES', { headers: { authorization: tok } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return (j.product && j.product.variantsInfo && j.product.variantsInfo.variants) || []; })
+      .catch(function () { return []; });
+  }
+  function pickVariant(vs, want) {
+    var names = vs.map(function (v) { var c = v.choices && v.choices[0]; return c && c.optionChoiceNames && c.optionChoiceNames.choiceName; });
+    var order = (want ? [want] : []).concat(PREF);
+    for (var k = 0; k < order.length; k++) { var ix = names.indexOf(order[k]); if (ix >= 0) return vs[ix].id; }
+    return vs.length ? vs[0].id : null;
+  }
+  window.wixCheckout = function (items, coupon) {
     return auth().then(function () {
-      return post('/ecom/v1/checkouts', {
-        channelType: 'WEB', checkoutInfo: {},
-        lineItems: items.map(function (x) { return { catalogReference: { appId: APP, catalogItemId: x.id }, quantity: x.q }; })
-      });
+      return Promise.all(items.map(function (x) {
+        return getVariants(x.id).then(function (vs) {
+          var ref = { appId: APP, catalogItemId: x.id };
+          if (vs.length > 1 || (vs.length === 1 && vs[0].choices && vs[0].choices.length)) { var vid = pickVariant(vs, x.color); if (vid) ref.options = { variantId: vid }; }
+          return { catalogReference: ref, quantity: x.q };
+        });
+      }));
+    }).then(function (lineItems) {
+      var body = { channelType: 'WEB', checkoutInfo: {}, lineItems: lineItems };
+      if (coupon) body.couponCode = coupon;
+      return post('/ecom/v1/checkouts', body);
     }).then(function (c) {
       var here = location.origin + '/';
       return post('/_api/redirects-api/v1/redirect-session', { ecomCheckout: { checkoutId: c.checkout.id }, callbacks: { postFlowUrl: here, thankYouPageUrl: here } });
     }).then(function (r) { return r.redirectSession.fullUrl; });
   };
 })();
-
