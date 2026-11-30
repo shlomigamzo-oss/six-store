@@ -419,6 +419,8 @@ PRODUCTS.forEach((p) => {
   ORDER.forEach((k) => { if (CATS[k].ids.indexOf(p.i) >= 0) parts.push(CATS[k].label); SUBS[k].forEach((x) => { if (x[1].indexOf(p.i) >= 0) parts.push(x[0]); }); });
   p.keys = parts.join(' ').toLowerCase().replace(/[׳']/g, '');
 });
+// products taken off the storefront (out of stock): 151 = Coca-Cola can
+[151].forEach((i) => { PRODUCTS[i].hidden = true; PRODUCTS[i].keys = ''; Object.keys(CATS).forEach((k) => { CATS[k].ids = CATS[k].ids.filter((x) => x !== i); }); Object.keys(SUBS).forEach((k) => SUBS[k].forEach((s) => { s[1] = s[1].filter((x) => x !== i); })); });
 window.SixComponent = class Component extends DCLogic {
   constructor(p) { super(p); this.state = { view: 'home', cat: null, sub: null, pid: 0, qty: 1, cart: {}, menuOpen: false, cartOpen: false, openTop: null, dd: null, bi: 0, q: '', sort: 'rec', limit: 24, toast: false, favs: {}, ageOk: (() => { try { return window.localStorage.getItem('six18') === '1'; } catch (e) { return false; } })(), ageDenied: false, paying: false }; try { this.bt = setInterval(() => this.setState({ bi: (this.state.bi + 1) % 3 }), 4500); } catch (e) {} }
   pay() { const s = this.state; if (s.paying) return; const items = Object.keys(s.cart).map((i) => ({ id: PRODUCTS[i].wixId, q: s.cart[i] })).filter((x) => x.id); if (!items.length || !window.wixCheckout) { try { window.alert('התשלום יהיה זמין בקרוב'); } catch (e) {} return; } this.setState({ paying: true }); window.wixCheckout(items).then((u) => { window.location.href = u; }).catch(() => { this.setState({ paying: false }); try { window.alert('לא הצלחנו להעביר לתשלום, נסו שוב בעוד רגע'); } catch (e) {} }); }
@@ -443,7 +445,7 @@ window.SixComponent = class Component extends DCLogic {
     const tree = ORDER.map((k) => { const on = s.openTop === k; return { en: MENU[k][0], icon: MENU[k][2], open: on, sign: on ? '−' : '+', bg: on ? '#6A3842' : 'transparent', fg: on ? '#F4F1EC' : '#302820', radius: on ? '12px 12px 0 0' : '12px', toggle: () => this.setState({ openTop: on ? null : k }), subs: [{ label: MENU[k][1], go: goCat(k), indent: 0 }].concat(SUBS[k].map((x) => ({ label: x[0], go: goCat(k, x[0]), indent: x[2] ? 16 : 0 }))) }; });
     const quick = [{ label: 'GOOD DEALS', icon: 'M3.5 12.5V4.5h8l9 9-8 8zM8 8.5h.01', go: () => this.nav({ view: 'list', cat: null, sub: null, q: '', sort: 'low' }) }, { label: 'BEST OF SIX', icon: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z', go: () => { this.nav({ view: 'home', q: '', cat: null }); setTimeout(() => { try { const el = document.getElementById('best'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} }, 120); } }, { label: 'JUST IN', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z', go: () => this.nav({ view: 'list', cat: null, sub: null, q: '', sort: 'rec' }) }];
     const tiles = ORDER.map((k) => ({ label: CATS[k].label, img: CATS[k].img + '.jpg', count: CATS[k].ids.length, go: goCat(k) }));
-    let list = PRODUCTS; let title = 'כל המוצרים'; let crumb = 'כל המוצרים'; let chips = [];
+    let list = PRODUCTS.filter((p) => !p.hidden); let title = 'כל המוצרים'; let crumb = 'כל המוצרים'; let chips = [];
     if (s.q) { const words = s.q.toLowerCase().replace(/[׳']/g, '').trim().split(/\s+/).filter(Boolean); list = PRODUCTS.filter((p) => words.every((w) => p.keys.indexOf(w) >= 0)); title = 'תוצאות עבור "' + s.q + '"'; crumb = 'חיפוש'; }
     else if (s.cat) {
       const c = CATS[s.cat]; const sb = SUBS[s.cat].find((x) => x[0] === s.sub);
