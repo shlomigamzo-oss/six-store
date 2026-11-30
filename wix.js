@@ -75,7 +75,8 @@
 /* Main image: show the black version of multi-colour products (site palette) */
 (function () {
   var BLACK = [4, 33, 39, 50, 56, 92, 111, 120, 144, 173, 180, 181];
-  function recolor(url) {
+  var BURG = [1, 2, 16, 30, 34, 47, 54, 55, 57, 58, 59, 61, 64, 65, 66, 72, 74, 76, 114, 117, 165, 189, 192];
+  function recolor(url, burg) {
     return new Promise(function (res) {
       var im = new Image(); im.crossOrigin = 'anonymous';
       im.onerror = function () { res(null); };
@@ -92,8 +93,10 @@
             var s = mx ? (mx - mn) / mx : 0;
             var w = ss(0.2, 0.42, s) * ss(0.12, 0.3, mx / 255);
             if (w <= 0) continue;
-            var o = 16 + (0.3 * r + 0.59 * g + 0.11 * b) * 0.34;
-            d[i] = r * (1 - w) + o * w; d[i + 1] = g * (1 - w) + o * w; d[i + 2] = b * (1 - w) + o * w;
+            var lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255, o0, o1, o2;
+            if (burg) { var f = 0.3 + 0.95 * lum; o0 = Math.min(255, 112 * f); o1 = Math.min(255, 34 * f); o2 = Math.min(255, 58 * f); }
+            else { o0 = o1 = o2 = 16 + lum * 87; }
+            d[i] = r * (1 - w) + o0 * w; d[i + 1] = g * (1 - w) + o1 * w; d[i + 2] = b * (1 - w) + o2 * w;
           }
           x.putImageData(id, 0, 0);
           res(c.toDataURL('image/jpeg', 0.82));
@@ -105,9 +108,9 @@
   var orig = window.loadWix;
   window.loadWix = function (P) {
     return orig(P).then(function () {
-      var jobs = BLACK.map(function (i) {
+      var jobs = BLACK.concat(BURG).map(function (i) {
         var p = P[i]; if (!p || !p.img || p.img.indexOf('static.wixstatic.com') < 0) return null;
-        return recolor(p.img).then(function (u) { if (u) p.img = u; });
+        return recolor(p.img, BURG.indexOf(i) >= 0).then(function (u) { if (u) p.img = u; });
       }).filter(Boolean);
       return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 4000); })]);
     }).catch(function () {});
