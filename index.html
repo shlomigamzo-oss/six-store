@@ -505,7 +505,7 @@ window.SixComponent = class Component extends DCLogic {
     const keys = Object.keys(s.cart).map(Number);
     const lines = keys.map((i) => { const p = PRODUCTS[i]; const q = s.cart[i]; return { name: p.name + (s.col[i] ? ' – ' + s.col[i] : ''), qty: q, total: p.price * q, img: p.img, hasImg: !!p.img, noImg: !p.img, ink: p.ink, bg: p.bg, inc: () => this.setQty(i, 1), dec: () => this.setQty(i, -1) }; });
     const sub = lines.reduce((a, l) => a + l.total, 0); const dOn = this.discOn(); const F = (n) => (n % 1 ? n.toFixed(2) : n); const disc = dOn ? F(Math.round(sub * 15) / 100) : 0; const count = keys.reduce((a, i) => a + s.cart[i], 0);
-    const free = sub >= 250; const ship = sub === 0 || free ? 0 : 30;
+    const free = sub >= 250; const ship = sub === 0 || free ? 0 : 20;
     return {
       showGate: !s.ageOk, ageDenied: s.ageDenied, ageYes: () => { try { window.localStorage.setItem('six18', '1'); } catch (e) {} this.setState({ ageOk: true }); }, ageNo: () => this.setState({ ageDenied: true }),
       ring: this.props.stickerRing ?? 'OWN YOUR PLEASURE ✦ SALE ✦ OWN IT ✦ ', center: this.props.stickerCenter ?? '25%', centerSub: this.props.stickerCenterSub ?? 'BLACK FRIDAY',
@@ -523,7 +523,7 @@ window.SixComponent = class Component extends DCLogic {
       count: list.length, pchips, hasF: !!s.pf, clearF: () => this.setState({ pf: null }), empty: list.length === 0, listTitle: title, crumb, chips, sort: s.sort, onSort: (e) => this.setState({ sort: e.target.value }),
       cur: curV, related, qty: s.qty, qtyUp: () => this.setState({ qty: s.qty + 1 }), qtyDown: () => this.setState({ qty: Math.max(1, s.qty - 1) }), addCur: () => { if (selCol) this.setState({ col: Object.assign({}, s.col, { [cur.i]: selCol }) }); this.add(cur.i, s.qty); },
       hasColors: curCols.length > 1, selCol, colors: curCols.map((c) => ({ n: c.n, bg: c.c, go: () => this.setState({ pc: c.n }), shadow: c.n === selCol ? '0 0 0 2px #F4F1EC, 0 0 0 4px #302820' : 'none' })),
-      lines, cartCount: count, hasCart: count > 0, cartEmpty: count === 0, sub, hasDisc: dOn, disc, bundleWarn: s.bundleMode && !dOn && count > 0, grand: F(Math.round((sub - (dOn ? Math.round(sub * 15) / 100 : 0) + ship) * 100) / 100), shipTxt: sub === 0 ? '—' : free ? 'חינם' : '30 ₪',
+      lines, cartCount: count, hasCart: count > 0, cartEmpty: count === 0, sub, hasDisc: dOn, disc, bundleWarn: s.bundleMode && !dOn && count > 0, grand: F(Math.round((sub - (dOn ? Math.round(sub * 15) / 100 : 0) + ship) * 100) / 100), shipTxt: sub === 0 ? '—' : free ? 'חינם' : '20 ₪',
       shipMsg: free ? 'המשלוח עלייך — חינם ✓' : 'עוד ' + (250 - sub) + ' ₪ למשלוח חינם', shipPct: Math.min(100, Math.round(sub / 2.5)),
       menuOpen: s.menuOpen, cartOpen: s.cartOpen, toast: s.toast,
       openMenu: () => this.setState({ menuOpen: true, cartOpen: false }), openCart: () => this.setState({ cartOpen: true, menuOpen: false }), closeAll: () => this.setState({ menuOpen: false, cartOpen: false }),
