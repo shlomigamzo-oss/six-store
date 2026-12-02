@@ -46,10 +46,32 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 
 .kb,.kbh,.nudge,.glow,.blink{animation:none!important}.rv{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:700px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))!important;font-size:13px!important;padding:12px 16px!important;gap:8px!important}}
+@media(max-width:700px){.trust{grid-template-columns:repeat(4,minmax(0,1fr))!important;font-size:12px!important;padding:14px 8px!important;gap:4px!important}}
 :focus-visible{outline:2px solid #542B38;outline-offset:2px}
 #toTop{position:fixed;bottom:18px;left:16px;z-index:25;width:46px;height:46px;border-radius:50%;border:1px solid #CFC6BE;background:#F4F1EC;color:#302820;font-size:20px;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(48,40,32,.18);cursor:pointer}
 .card{background:#FBF9F6;border:1px solid #E4DBD1;border-radius:18px;padding:8px 8px 10px;box-shadow:0 1px 6px rgba(48,40,32,.05)}.card>button[aria-label="שמירה למועדפים"]{top:12px!important;left:12px!important}.bcard{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}.card>.shine{top:18px!important;right:18px!important}
+.btn-p,.btn-s{min-height:50px;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease,box-shadow .2s ease}
+.btn-p:active,.btn-s:active{transform:scale(.97)}
+.btn-t{background:none;border:none;border-bottom:1.5px solid #302820;padding:6px 0;font-size:15px;color:#302820;cursor:pointer;min-height:44px}
+.hero .shine{position:relative;overflow:hidden}
+@media(max-width:700px){.hero{min-height:500px!important}.herotx{padding:34px 22px 36px!important}.hero .h1{font-size:44px!important}.annc{font-size:12px!important}.g3{gap:12px!important}.tile{aspect-ratio:4/5}}
+.tile:hover .pimg{transform:scale(1.06)}
+.fcol summary{list-style:none;cursor:default}.fcol summary::-webkit-details-marker{display:none}
+@media(max-width:700px){.fcol{flex:1 1 100%!important;border-top:1px solid rgba(230,222,215,.2);padding:14px 0}.fcol summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:32px;margin:0!important}.fcol summary::after{content:"+";font-size:20px;opacity:.8}.fcol[open] summary::after{content:"–"}}
+@media(min-width:701px){.fcol summary{pointer-events:none}}
+@keyframes kbz{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero .kbh{animation:kbz 18s ease-in-out infinite alternate!important;transform-origin:70% 30%}
+@keyframes popb{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.popb{animation:popb .45s ease!important}
+@keyframes addp{0%{box-shadow:0 0 0 0 rgba(84,43,56,.5)}100%{box-shadow:0 0 0 14px rgba(84,43,56,0)}}
+.addp{animation:addp .6s ease-out!important}
+@keyframes heartp{0%{transform:scale(1)}45%{transform:scale(1.4)}100%{transform:scale(1)}}
+.heartp svg{animation:heartp .4s ease}
+.rvp{opacity:0;transform:translateY(18px)}
+.rvt{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+header.scrolled{box-shadow:0 4px 18px rgba(48,40,32,.08)}
+header{transition:box-shadow .3s}
+@media (prefers-reduced-motion:reduce){.rvp{opacity:1;transform:none}}
 </style>
 
 </head>
@@ -61,6 +83,7 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 
 
 
+<div class="annc" style="background: #542B38; color: #F4F1EC; text-align: center; font-size: 13px; line-height: 1.4; padding: 9px 12px; letter-spacing: .02em"><span style="font-family: Montserrat, sans-serif; letter-spacing: .2em; font-size: 11px">SALE</span> &#160;|&#160; 25% הנחה על מוצרים נבחרים &#160;·&#160; משלוח חינם מעל 250 ₪</div>
 <header style="position: sticky; top: 0; z-index: 30; background: #F4F1EC; border-bottom: 1px solid #DCD5CE">
 <div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <div style="flex: 1; display: flex; align-items: center; gap: 4px">
@@ -88,40 +111,40 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 </sc-if>
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<section class="hero" style="display: flex; flex-wrap: wrap-reverse; background: linear-gradient(135deg, #6A3842 0%, #4A2530 100%); color: #F4F1EC; min-height: 440px">
-<div class="herotx" style="flex: 1 1 440px; display: flex; flex-direction: column; justify-content: center; padding: 40px 6vw; position: relative">
-<div class="in1" style="font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .45em; color: #E9C9C4; direction: ltr; text-align: right; margin-bottom: 16px">SEXUAL WELLNESS</div>
+<section class="hero" style="position: relative; overflow: hidden; background: #4A2530; color: #F4F1EC; min-height: 520px; display: flex; align-items: flex-end">
+<img class="kbh" src="186ebb08712d14690eef9016d14dfc39.jpg" alt="אישה בעיניים עצומות באור רך" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 20%">
+<div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(58,26,36,.92) 0%, rgba(58,26,36,.62) 38%, rgba(58,26,36,.08) 70%)"></div>
+<div class="herotx" style="position: relative; z-index: 2; width: 100%; max-width: 1360px; margin: 0 auto; padding: 40px 6vw 44px">
+<div class="in1" style="font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .45em; color: #E9C9C4; direction: ltr; text-align: right; margin-bottom: 14px">SEXUAL WELLNESS</div>
 <h1 class="h1"  aria-label="OWN YOUR PLEASURE." style="font-family: Montserrat, sans-serif; font-weight: 200; font-size: clamp(44px, 5vw, 76px); line-height: 1.05; letter-spacing: .1em; margin: 0; direction: ltr; text-align: right"><span class="tw" style="animation-name: tw1" aria-hidden="true">OWN</span> <span class="tw" style="animation-name: tw2" aria-hidden="true">YOUR</span><br><span class="tw" style="animation-name: tw3; font-weight: 500; color: #E9C9C4" aria-hidden="true">PLEASURE.</span><span class="cur" aria-hidden="true"></span></h1>
-<div class="in4" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px">
-<button type="button" onClick="{{goAll}}" style="background: #F4F1EC; color: #302820; border: none; padding: 0 32px; min-height: 52px; font-size: 15px; font-weight: 500">לכל המוצרים ←</button>
-<button type="button" onClick="{{goBest}}" style="background: transparent; color: #F4F1EC; border: 1px solid #E9C9C4; padding: 0 26px; min-height: 52px; font-size: 15px">הכי נמכרים</button>
+<div class="in4" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px">
+<button type="button" class="btn-p shine" onClick="{{goAll}}" style="background: #F4F1EC; color: #302820; border: none; padding: 0 32px">לכל המוצרים ←</button>
+<button type="button" class="btn-s" onClick="{{goBest}}" style="background: rgba(244,241,236,.08); color: #F4F1EC; border: 1px solid #E9C9C4; padding: 0 26px">הכי נמכרים</button>
 </div>
 </div>
-<div class="heroimg" style="flex: 1 1 560px; min-height: 340px; position: relative; overflow: hidden"><img class="kbh" src="186ebb08712d14690eef9016d14dfc39.jpg" alt="אישה בעיניים עצומות באור רך" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%">
-<div class="spin" style="position: absolute; bottom: 18px; left: 18px; width: 104px; height: 104px"><svg width="104" height="104" viewBox="0 0 200 200" role="img" aria-label="{{ring}}"><defs><path id="ring" fill="none" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0"/></defs><circle cx="100" cy="100" r="98" fill="#E9C9C4"/><text font-family="Montserrat, sans-serif" font-size="19" letter-spacing="5" fill="#302820"><textPath href="#ring" startOffset="0">OWN YOUR PLEASURE ✦ SALE ✦ OWN IT ✦ </textPath></text></svg><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; direction: ltr; color: #6A3842"><span style="display: block; font-family: Montserrat, sans-serif; font-weight: 500; font-size: 24px; line-height: 1">{{center}}</span><span style="display: block; font-family: Montserrat, sans-serif; font-weight: 500; font-size: 8px; letter-spacing: .1em; margin-top: 3px">{{centerSub}}</span></span></div>
-</div>
+<div class="spin" style="position: absolute; top: 16px; left: 16px; width: 84px; height: 84px"><svg width="84" height="84" viewBox="0 0 200 200" role="img" aria-label="{{ring}}"><defs><path id="ring" fill="none" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0"/></defs><circle cx="100" cy="100" r="98" fill="#E9C9C4"/><text font-family="Montserrat, sans-serif" font-size="19" letter-spacing="5" fill="#302820"><textPath href="#ring" startOffset="0">OWN YOUR PLEASURE ✦ SALE ✦ OWN IT ✦ </textPath></text></svg><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; direction: ltr; color: #6A3842"><span style="display: block; font-family: Montserrat, sans-serif; font-weight: 500; font-size: 19px; line-height: 1">{{center}}</span><span style="display: block; font-family: Montserrat, sans-serif; font-weight: 500; font-size: 8px; letter-spacing: .1em; margin-top: 3px">{{centerSub}}</span></span></div>
 </section>
-<section aria-label="יתרונות" style="background: #F4F1EC; border-bottom: 1px solid #DCD5CE"><div class="pad trust" style="max-width: 1360px; margin: 0 auto; padding: 14px 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; color: #302820; font-size: 14px; text-align: center">
-<div>משלוח חינם מעל 250 ₪</div><div>3 חודשי אחריות</div><div>תשלום מאובטח</div><div>שירות לקוחות</div>
-</div></section>
+<section aria-label="יתרונות" style="background: #F4F1EC; border-bottom: 1px solid #DCD5CE"><div class="pad trust" style="max-width: 1360px; margin: 0 auto; padding: 16px 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; color: #302820; font-size: 13px; line-height: 1.35; text-align: center"><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#542B38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>משלוח<br><strong style="font-weight:500">עד הבית</strong></span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#542B38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>תשלום<br><strong style="font-weight:500">מאובטח</strong></span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#542B38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>3 חודשי<br><strong style="font-weight:500">אחריות</strong></span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#542B38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg><span>שירות<br><strong style="font-weight:500">לקוחות</strong></span></div></div></section>
 <section class="sec" style="padding: 40px 0 36px">
 <div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 0 32px">
 <div class="rv" style="text-align: center; margin-bottom: 28px"><div style="font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: .4em; color: #6A3842; margin-bottom: 8px; direction: ltr"></div><h2 class="h2" style="font-family: Montserrat, sans-serif; font-weight: 300; font-size: 32px; letter-spacing: .12em; margin: 0; direction: ltr">SHOP BY CATEGORY</h2></div>
 <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
-<button type="button" class="card rv" onClick="{{t.go}}" style="display: block; padding: 0; border: none; background: #E6DED7; text-align: right; overflow: hidden; border-radius: 16px">
-<span style="display: block; aspect-ratio: 4/3; overflow: hidden"><img class="pimg" src="{{t.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: {{tone}}"></span>
-<span style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px"><span><span style="display: block; font-family: Montserrat, sans-serif; font-size: 15px; letter-spacing: .06em; font-weight: 500; color: #302820; direction: ltr; text-align: right">{{t.label}}</span><span style="display: block; font-size: 13px; color: #5C554D; margin-top: 2px">{{t.desc}}</span></span><span class="ar" aria-hidden="true" style="font-size: 18px; color: #302820">←</span></span>
+<button type="button" class="tile rv" onClick="{{t.go}}" style="display: block; position: relative; padding: 0; border: none; background: #E6DED7; text-align: right; overflow: hidden; border-radius: 16px; aspect-ratio: 4/5">
+<img class="pimg" src="{{t.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: {{tone}}">
+<span style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(48,28,32,.78) 0%, rgba(48,28,32,.25) 42%, rgba(48,28,32,0) 65%)"></span>
+<span style="position: absolute; right: 14px; left: 14px; bottom: 14px; color: #F4F1EC"><span style="display: block; font-family: Montserrat, sans-serif; font-size: 16px; letter-spacing: .08em; font-weight: 500; direction: ltr; text-align: right">{{t.label}}</span><span style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-top: 2px; opacity: .92"><span>{{t.desc}}</span><span class="ar" aria-hidden="true">←</span></span></span>
 </button>
 </sc-for>
 </div>
+<div style="text-align: center; margin-top: 22px"><button type="button" class="btn-t" onClick="{{goAll}}">לכל המוצרים ←</button></div>
 </div>
 </section>
 
 <section id="best" class="sec" style="padding: 40px 0 40px">
 <div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 22px">
-<div><h2 class="h2" style="font-family: Montserrat, Heebo, sans-serif; font-weight: 300; font-size: 36px; letter-spacing: .08em; margin: 0">BEST SELLERS <span style="font-family: Heebo, sans-serif; font-size: .55em; letter-spacing: 0; color: #6B6259">הנמכרים ביותר</span> </h2><div class="mob" style="align-items: center; gap: 6px; font-size: 13px; color: #6A3842; margin-top: 6px">מחליקים לצד <span class="nudge" aria-hidden="true">←</span></div></div>
-<button type="button" onClick="{{goAll}}" style="background: none; border: none; border-bottom: 1px solid #302820; padding: 4px 0; font-size: 14px; white-space: nowrap">לכל המוצרים <span class="nudge" aria-hidden="true">←</span></button>
+<div><h2 class="h2" style="font-family: Montserrat, Heebo, sans-serif; font-weight: 300; font-size: 36px; letter-spacing: .08em; margin: 0">BEST SELLERS</h2></div>
+<button type="button" class="btn-t" onClick="{{goAll}}">לכל המוצרים ←</button>
 </div>
 <div class="rail pad" style="display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 32px 10px; max-width: 1424px; margin: 0 auto">
 <sc-for list="{{best}}" as="p" hint-placeholder-count="5">
@@ -142,7 +165,7 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 <section class="sec" style="padding: 40px 0 14px"><div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 0 20px; color: #302820">
 <div class="rv" style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px"><span style="flex: 1; height: 1px; background: #6A3842; opacity: .45"></span><span style="font-family: Montserrat, sans-serif; letter-spacing: .4em; font-size: 14px; font-weight: 500; color: #6A3842; direction: ltr">THE BOXES</span><span style="flex: 1; height: 1px; background: #6A3842; opacity: .45"></span></div>
 <button type="button" onClick="{{bn.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; min-height: 190px; border: none; border-radius: 22px; padding: 18px 16px 18px 12px; cursor: pointer; background: linear-gradient(135deg, #6A3842 0%, #4A2530 100%); color: #F4F1EC; text-align: right; overflow: hidden; font-family: Heebo, sans-serif">
-<span style="flex: 1 1 50%; display: block; text-align: right"><span style="display: block; font-family: Cormorant Garamond, Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.05; color: #F4F1EC; direction: ltr; text-align: right">{{bn.en}}</span><span style="display: block; font-size: 15px; margin: 8px 0 14px; color: #F4F1EC">{{bn.he}}</span><span class="shine" style="display: inline-block; border: 1px solid #F4F1EC; border-radius: 18px; padding: 6px 18px; font-size: 14px; color: #F4F1EC">{{bn.cta}} &#160;‹</span></span>
+<span style="flex: 1 1 50%; display: block; text-align: right"><span style="display: block; font-family: Montserrat, sans-serif; font-weight: 300; letter-spacing: .06em; font-size: 24px; line-height: 1.15; color: #F4F1EC; direction: ltr; text-align: right">{{bn.en}}</span><span style="display: block; font-size: 15px; margin: 8px 0 14px; color: #F4F1EC">{{bn.he}}</span><span class="shine btn-s" style="display: inline-flex; align-items: center; border: 1px solid #F4F1EC; padding: 0 20px; min-height: 40px; font-size: 14px; color: #F4F1EC">{{bn.cta}} ←</span></span>
 <span style="flex: 1 1 50%; display: block"><img class="kb" src="{{bn.img}}.jpg" alt="{{bn.en}}" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; border-radius: 16px"></span>
 </button>
 <div style="display: flex; gap: 8px; justify-content: center; margin-top: 12px"><sc-for list="{{bdots}}" as="d" hint-placeholder-count="3"><button type="button" aria-label="{{d.label}}" onClick="{{d.go}}" style="width: {{d.w}}px; height: 8px; border-radius: 4px; border: none; padding: 0; background: {{d.bg}}; cursor: pointer; transition: width .3s"></button></sc-for></div>
@@ -168,7 +191,7 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; max-width: 460px">
 <sc-for list="{{himSubs}}" as="h" hint-placeholder-count="5"><button type="button" onClick="{{h.go}}" style="background: transparent; color: #F4F1EC; border: 1px solid rgba(201,206,186,.55); border-radius: 999px; padding: 0 20px; min-height: 42px; font-size: 14px">{{h.label}}</button></sc-for>
 </div>
-<button type="button" onClick="{{goHim}}" style="align-self: flex-start; background: #DDE0D2; color: #2A2E27; border: none; padding: 0 28px; min-height: 48px; font-size: 14px">SHOP HIM ←</button>
+<button type="button" onClick="{{goHim}}" class="btn-p" style="align-self: flex-start; background: #DDE0D2; color: #2A2E27; border: none; padding: 0 28px">SHOP HIM ←</button>
 </div>
 <div class="splitimg himimg" style="flex: 1 1 520px; min-height: 220px; position: relative; overflow: hidden"><img src="https://images.unsplash.com/photo-1744579528655-8c13b54216d1?auto=format&fit=crop&w=1200&q=80" alt="גבר שרירי בשחור-לבן" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.05)"></div>
 </section>
@@ -178,7 +201,7 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 <div style="font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .4em; opacity: .85; direction: ltr; text-align: right">BDSM</div>
 <h2 class="h2" style="font-family: Montserrat, sans-serif; font-weight: 200; font-size: 46px; line-height: 1.15; letter-spacing: .12em; margin: 12px 0 18px; direction: ltr; text-align: right">PLAY BY YOUR<br>OWN RULES</h2>
 <p style="font-size: 17px; line-height: 1.75; margin: 0 0 28px; max-width: 440px">אביזרים משלימים ומוצרי אווירה שמוסיפים טוויסט של תשוקה.</p>
-<button type="button" onClick="{{goBdsm}}" style="align-self: flex-start; background: #DED4C9; color: #302820; border: none; padding: 0 28px; min-height: 48px; font-size: 14px">SHOP BDSM ←</button>
+<button type="button" onClick="{{goBdsm}}" class="btn-p" style="align-self: flex-start; background: #DED4C9; color: #302820; border: none; padding: 0 28px">SHOP BDSM ←</button>
 </div>
 </section>
 
@@ -328,8 +351,8 @@ button,input,select{border-radius:10px}nav button{border-radius:0}
 <footer class="foot" style="background: #302820; color: #E6DED7">
 <div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 56px 32px 26px; display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between">
 <div style="flex: 1 1 240px"><img src="ba12cc02f9e2cf9177eec98438ae85b2.svg" alt="SIX" style="height: 34px; width: auto; display: block"><p style="font-size: 14px; line-height: 1.8; margin: 14px 0 0; opacity: .85">איסוף עצמי: אליעזר מזל 14, ראשון לציון<br>10:00–18:00 · משלוח עד הבית עד 5 ימים</p></div>
-<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px; font-size: 14px"><div style="font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .3em; opacity: .75; margin-bottom: 6px">קטגוריות</div><sc-for list="{{tops}}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{t.go}}" style="background: none; border: none; color: #E6DED7; text-align: right; padding: 6px 0; font-size: 14px">{{t.label}}</button></sc-for></div>
-<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 14px"><div style="font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .3em; opacity: .75">מידע ושירות</div><a href="#" style="color: #E6DED7">משלוחים והחזרות</a><a href="#" style="color: #E6DED7">תקנון</a><a href="#" style="color: #E6DED7">מדיניות פרטיות</a><a href="#" style="color: #E6DED7">הצהרת נגישות</a></div>
+<details class="fcol" open style="flex: 1 1 160px; font-size: 14px"><summary style="font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .3em; opacity: .85; margin-bottom: 6px">קטגוריות</summary><div style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{tops}}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{t.go}}" style="background: none; border: none; color: #E6DED7; text-align: right; padding: 6px 0; font-size: 14px">{{t.label}}</button></sc-for></div></details>
+<details class="fcol" open style="flex: 1 1 160px; font-size: 14px"><summary style="font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: .3em; opacity: .85; margin-bottom: 10px">מידע ושירות</summary><div style="display: flex; flex-direction: column; gap: 10px"><a href="#" style="color: #E6DED7">משלוחים והחזרות</a><a href="#" style="color: #E6DED7">תקנון</a><a href="#" style="color: #E6DED7">מדיניות פרטיות</a><a href="#" style="color: #E6DED7">הצהרת נגישות</a></div></details>
 <form style="flex: 1 1 280px"><label for="nl" style="font-size: 15px; display: block; margin-bottom: 10px">השראה ועדכונים, בקצב שלך.</label><div style="display: flex; gap: 8px"><input id="nl" type="email" placeholder="כתובת מייל" style="flex: 1; min-width: 0; background: transparent; border: none; border-bottom: 1px solid #B4ABA2; color: #F4F1EC; padding: 10px 2px; font-family: Heebo, sans-serif; font-size: 15px"><button type="button" style="background: #DED4C9; color: #302820; border: none; padding: 0 20px; font-size: 14px; min-height: 44px">הרשמה</button></div></form>
 </div>
 <div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 16px 32px 24px; border-top: 1px solid rgba(230,222,215,.2); font-size: 12px; opacity: .75">© SIX · Intimate Wellness · הצבעים בתמונות המוצרים להמחשה בלבד</div>
@@ -459,8 +482,8 @@ window.SixComponent = class Component extends DCLogic {
   constructor(p) { super(p); this.state = { view: 'home', cat: null, sub: null, pid: 0, qty: 1, cart: {}, menuOpen: false, cartOpen: false, openTop: null, dd: null, bi: 0, q: '', sort: 'rec', pf: null, limit: 24, toast: false, favs: {}, ageOk: (() => { try { return window.localStorage.getItem('six18') === '1'; } catch (e) { return false; } })(), ageDenied: false, paying: false, bundleMode: false, sel: {}, bcat: null, col: {}, pc: null }; try { this.stack = []; window.addEventListener('popstate', (e) => { if (this.stack.length && !(e.state && e.state.six > this.stack.length)) this.restore(); }); } catch (e) {} try { this.bt = setInterval(() => this.setState({ bi: (this.state.bi + 1) % 3 }), 4500); } catch (e) {} }
   pay() { const s = this.state; if (s.paying) return; const items = Object.keys(s.cart).map((i) => ({ id: PRODUCTS[i].wixId, q: s.cart[i], color: s.col[i] })).filter((x) => x.id); if (!items.length || !window.wixCheckout) { try { window.alert('התשלום יהיה זמין בקרוב'); } catch (e) {} return; } this.setState({ paying: true }); window.wixCheckout(items, this.discOn() ? 'SIXBOX15' : null).then((u) => { window.location.href = u; }).catch(() => { this.setState({ paying: false }); try { window.alert('לא הצלחנו להעביר לתשלום, נסו שוב בעוד רגע'); } catch (e) {} }); }
   snap() { const t = this.state; return { view: t.view, cat: t.cat, sub: t.sub, pid: t.pid, q: t.q, sort: t.sort, pf: t.pf }; }
-  push() { this.stack = this.stack || []; this.stack.push(this.snap()); try { window.history.pushState({ six: this.stack.length }, ''); } catch (e) {} }
-  restore() { const p = (this.stack || []).pop(); this.setState(Object.assign({ menuOpen: false, cartOpen: false, dd: null, limit: 24, qty: 1 }, p || { view: 'home', cat: null, sub: null, q: '' })); try { window.scrollTo(0, 0); } catch (e) {} }
+  push() { this.stack = this.stack || []; this.stack.push(Object.assign(this.snap(), { y: window.scrollY })); try { window.history.pushState({ six: this.stack.length }, ''); } catch (e) {} }
+  restore() { const p = (this.stack || []).pop(); this.setState(Object.assign({ menuOpen: false, cartOpen: false, dd: null, limit: 24, qty: 1 }, p || { view: 'home', cat: null, sub: null, q: '' })); const y = (p && p.y) || 0; try { window.scrollTo(0, y); [60, 250, 600, 1000, 1600].forEach((d) => setTimeout(() => window.scrollTo(0, y), d)); } catch (e) {} }
   goBack() { if (this.stack && this.stack.length) { try { window.history.back(); } catch (e) { this.restore(); } } else this.nav({ view: 'home', q: '', cat: null }); }
   nav(s) { const t = this.state; const nx = Object.assign({}, this.snap(), s); if (nx.view !== t.view || nx.cat !== t.cat || nx.sub !== t.sub || nx.pid !== t.pid || nx.q !== t.q) this.push(); this.setState(Object.assign({ menuOpen: false, cartOpen: false, dd: null, limit: 24 }, s)); try { window.scrollTo(0, 0); } catch (e) {} }
   add(i, n) { const c = Object.assign({}, this.state.cart); c[i] = (c[i] || 0) + (n || 1); this.setState({ cart: c, toast: true }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: false }), 1400); }
@@ -543,6 +566,23 @@ window.SixComponent = class Component extends DCLogic {
 (window.loadWix ? window.loadWix(PRODUCTS) : Promise.resolve()).then(() => window.mountSix(window.SixComponent, document.getElementById('six-tpl').textContent, {"stickerRing": "OWN YOUR PLEASURE ✦ SALE ✦ OWN IT ✦ ", "stickerCenter": "25%", "stickerCenterSub": "BLACK FRIDAY", "imageTone": "brand"}, document.getElementById('app')));
 </script>
 <button id="toTop" type="button" aria-label="חזרה לראש העמוד">↑</button>
+<script>(function(){function f(){if(window.innerWidth<=700)document.querySelectorAll('details.fcol').forEach(function(d){d.removeAttribute('open')})}new MutationObserver(function(m,o){if(document.querySelector('details.fcol')){f();o.disconnect()}}).observe(document.body,{childList:true,subtree:true})})();</script>
+<script>(function(){
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hdr(){var h=document.querySelector('header');if(h)h.classList.toggle('scrolled',window.scrollY>8)}
+window.addEventListener('scroll',hdr,{passive:true});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var l=b.getAttribute('aria-label');
+if(l==='הוספה לסל'){b.classList.add('addp');setTimeout(function(){b.classList.remove('addp')},650)}
+if(l==='שמירה למועדפים'){b.classList.add('heartp');setTimeout(function(){b.classList.remove('heartp')},450)}},true);
+var lastCart=null;
+function badge(){var c=document.querySelector('header button[aria-label="סל קניות"]');if(!c)return;var t=c.textContent.trim();if(lastCart!==null&&t!==lastCart){c.classList.add('popb');setTimeout(function(){c.classList.remove('popb')},480)}lastCart=t}
+if(!rm){
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var el=x.target;el.classList.remove('rvp');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+function scan(){document.querySelectorAll('.rv:not([data-rv])').forEach(function(el){el.setAttribute('data-rv','1');if(!io)return;var r=el.getBoundingClientRect();if(r.top>window.innerHeight*0.95){el.classList.add('rvp','rvt');io.observe(el)}})}
+}
+new MutationObserver(function(){badge();if(!rm)scan()}).observe(document.body,{childList:true,subtree:true,characterData:true});
+setTimeout(function(){document.querySelectorAll('.rvp').forEach(function(e){e.classList.remove('rvp')})},6000);
+})();</script>
 <script>(function(){var b=document.getElementById('toTop');if(!b)return;b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});window.addEventListener('scroll',function(){b.style.display=window.scrollY>900?'flex':'none'},{passive:true})})();</script>
 </body>
 </html>
