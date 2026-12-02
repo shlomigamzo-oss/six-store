@@ -548,7 +548,7 @@ window.SixComponent = class Component extends DCLogic {
       cur: curV, related, qty: s.qty, qtyUp: () => this.setState({ qty: s.qty + 1 }), qtyDown: () => this.setState({ qty: Math.max(1, s.qty - 1) }), addCur: () => { if (selCol) this.setState({ col: Object.assign({}, s.col, { [cur.i]: selCol }) }); this.add(cur.i, s.qty); },
       hasColors: curCols.length > 1, selCol, colors: curCols.map((c) => ({ n: c.n, bg: c.c, go: () => this.setState({ pc: c.n }), shadow: c.n === selCol ? '0 0 0 2px #F4F1EC, 0 0 0 4px #302820' : 'none' })),
       lines, cartCount: count, hasCart: count > 0, cartEmpty: count === 0, sub, hasDisc: dOn, disc, bundleWarn: s.bundleMode && !dOn && count > 0, grand: F(Math.round((sub - (dOn ? Math.round(sub * 15) / 100 : 0) + ship) * 100) / 100), shipTxt: sub === 0 ? '—' : free ? 'חינם' : '20 ₪',
-      shipMsg: free ? 'המשלוח עלייך — חינם ✓' : 'עוד ' + (250 - sub) + ' ₪ למשלוח חינם', shipPct: Math.min(100, Math.round(sub / 2.5)),
+      shipMsg: free ? 'משלוח חינם ✓' : 'עוד ' + (250 - sub) + ' ₪ למשלוח חינם', shipPct: Math.min(100, Math.round(sub / 2.5)),
       menuOpen: s.menuOpen, cartOpen: s.cartOpen, toast: s.toast,
       openMenu: () => this.setState({ menuOpen: true, cartOpen: false }), openCart: () => this.setState({ cartOpen: true, menuOpen: false }), closeAll: () => this.setState({ menuOpen: false, cartOpen: false }),
       onSearch: (e) => { const v = e.target.value; if (v && s.view !== 'list') this.push(); this.setState({ q: v, view: v ? 'list' : s.view === 'list' && !s.cat ? 'home' : s.view, cat: v ? null : s.cat, sub: null, limit: 24 }); },
