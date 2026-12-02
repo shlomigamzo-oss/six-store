@@ -90,6 +90,7 @@
     }).then(function (c) {
       var here = location.origin + '/';
       return post('/_api/redirects-api/v1/redirect-session', { ecomCheckout: { checkoutId: c.checkout.id }, callbacks: { postFlowUrl: here, thankYouPageUrl: here } });
-    }).then(function (r) { return r.redirectSession.fullUrl; });
+    }).then(function (r) { var u = r.redirectSession.fullUrl; return new Promise(function (ok) { setTimeout(function () { ok(u); }, 1800); }); });
   };
+  try { var h = new URL(window.SIX_CONFIG && window.SIX_CONFIG.wixSiteUrl || 'https://bubuassaf.wixstudio.com').origin; var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l); setTimeout(function () { fetch(h + '/', { mode: 'no-cors' }).catch(function () {}); }, 2500); } catch (e) {}
 })();
