@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/mahsan", "destination": "https://checkout.six-shop.co.il/six-warehouse", "permanent": false },
+    { "source": "/mahsan/", "destination": "https://checkout.six-shop.co.il/six-warehouse", "permanent": false }
+  ]
+}
